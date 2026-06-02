@@ -40,7 +40,7 @@ def get_parking_spots_bboxes(connected_components):
 
         # Now extract the coordinate points
         x1 = int(values[i, cv2.CC_STAT_LEFT] * coef)
-        y1 = int(values[o, cv2.CC_STAT_TOP] * coef)
+        y1 = int(values[i, cv2.CC_STAT_TOP] * coef)
         w = int(values[i, cv2.CC_STAT_WIDTH] * coef)
         h = int(values[i, cv2.CC_STAT_HEIGHT] * coef)
 
