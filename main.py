@@ -1,4 +1,6 @@
 import cv2
+import matplotlib.pyplot as plt
+import numpy as np
 
 from util import empty_or_not, get_parking_spots_bboxes
 
@@ -36,8 +38,12 @@ previous_frame = None
 frame_nmr = 0
 ret = True
 step = 30
-while ret:
+while True:
     ret, frame = cap.read()
+
+    if frame is None:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+        continue
 
     if frame_nmr % step == 0 and previous_frame is not None:
         for spot_indx, spot in enumerate(spots):
@@ -82,7 +88,7 @@ while ret:
 
     cv2.namedWindow('frame', cv2.WINDOW_NORMAL)
     cv2.imshow('frame', frame)
-    if cv2.waitKey(25) & 0xFF == ord('q'):
+    if cv2.waitKey(10) & 0xFF == ord('q'):
         break
 
     frame_nmr += 1
