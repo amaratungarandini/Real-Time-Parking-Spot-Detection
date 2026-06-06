@@ -7,7 +7,7 @@ import cv2
 EMPTY = True
 NOT_EMPTY = False
 
-MODEL = pickle.load(open("model.pkl", "rb"))
+MODEL = pickle.load(open("model.p", "rb"))
 
 
 def empty_or_not(spot_bgr):
@@ -30,7 +30,7 @@ def empty_or_not(spot_bgr):
 
 
 def get_parking_spots_bboxes(connected_components):
-    (totalLables, labels, status, centroids) = connected_components
+    (totalLabels, label_ids, values, centroid) = connected_components
 
 
     slots = []
