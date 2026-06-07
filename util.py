@@ -49,3 +49,32 @@ def get_parking_spots_bboxes(connected_components):
 
 
     return slots
+
+
+def assign_row_labels(spots, column_width=60):
+    # Sort spots by x position to group into columns
+    sorted_spots = sorted(enumerate(spots), key=lambda x: x[1][0])
+    
+    labels = {}
+    current_col = -1
+    current_x = -1
+    col_number = 0
+    row_number = 0
+    
+    for original_idx, spot in sorted_spots:
+        x1, y1, w, h = spot
+        
+        # If this spot is far enough from previous x, it is a new column
+        if abs(x1 - current_x) > column_width:
+            col_number += 1
+            row_number = 1
+            current_x = x1
+            current_col = col_number
+        else:
+            row_number += 1
+        
+        # Convert column number to letter (1=A, 2=B, 3=C...)
+        col_letter = chr(64 + col_number)
+        labels[original_idx] = '{}{}'.format(col_letter, row_number)
+    
+    return labels
