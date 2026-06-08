@@ -1,7 +1,6 @@
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
-import time
 
 from util import empty_or_not, get_parking_spots_bboxes, assign_row_labels
 
@@ -27,18 +26,12 @@ spot_labels = assign_row_labels(spots)
 spots_status = [None for j in spots]
 diffs = [None for j in spots]
 
-# Timer — stores when each spot became occupied
-spot_occupied_since = [None for j in spots]
 
 previous_frame = None
 
 frame_nmr = 0
 step = 30
 
-# Get video FPS to calculate real time
-fps = cap.get(cv2.CAP_PROP_FPS)
-if fps == 0:
-    fps = 25
 
 while True:
     ret, frame = cap.read()
@@ -64,13 +57,7 @@ while True:
             spot_crop = frame[y1:y1 + h, x1:x1 + w, :]
             spot_status = empty_or_not(spot_crop)
 
-            # If spot just became occupied, start the timer
-            if spot_status == False and spots_status[spot_indx] != False:
-                spot_occupied_since[spot_indx] = time.time()
-
-            # If spot just became empty, reset the timer
-            if spot_status == True:
-                spot_occupied_since[spot_indx] = None
+            
 
             spots_status[spot_indx] = spot_status
 
